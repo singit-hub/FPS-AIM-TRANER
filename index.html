@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPS 에임 트레이너</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 FPS 에임 트레이너</h1>
+            <p class="subtitle">반응 속도와 정확도를 테스트하세요!</p>
+        </header>
+
+        <!-- 게임 설정 -->
+        <div id="settings" class="settings">
+            <h2>게임 설정</h2>
+            <div class="setting-group">
+                <label for="gameMode">게임 모드:</label>
+                <select id="gameMode">
+                    <option value="classic">클래식 (30초)</option>
+                    <option value="precision">정밀 모드 (작은 타겟)</option>
+                    <option value="speed">스피드 모드 (빠른 타겟)</option>
+                    <option value="tracking">트래킹 모드 (움직이는 타겟)</option>
+                </select>
+            </div>
+            <div class="setting-group">
+                <label for="difficulty">난이도:</label>
+                <select id="difficulty">
+                    <option value="easy">쉬움</option>
+                    <option value="normal" selected>보통</option>
+                    <option value="hard">어려움</option>
+                    <option value="extreme">극한</option>
+                </select>
+            </div>
+            <button id="startBtn" class="btn btn-start">게임 시작</button>
+        </div>
+
+        <!-- 게임 정보 바 -->
+        <div id="gameInfo" class="game-info hidden">
+            <div class="info-item">
+                <span class="label">점수</span>
+                <span id="score" class="value">0</span>
+            </div>
+            <div class="info-item">
+                <span class="label">명중</span>
+                <span id="hits" class="value">0</span>
+            </div>
+            <div class="info-item">
+                <span class="label">실패</span>
+                <span id="misses" class="value">0</span>
+            </div>
+            <div class="info-item">
+                <span class="label">정확도</span>
+                <span id="accuracy" class="value">0%</span>
+            </div>
+            <div class="info-item">
+                <span class="label">평균 반응</span>
+                <span id="avgReaction" class="value">0ms</span>
+            </div>
+            <div class="info-item time">
+                <span class="label">남은 시간</span>
+                <span id="timer" class="value">30</span>
+            </div>
+        </div>
+
+        <!-- 게임 영역 -->
+        <div id="gameArea" class="game-area hidden">
+            <div class="crosshair"></div>
+            <!-- 타겟들이 여기에 생성됨 -->
+        </div>
+
+        <!-- 결과 화면 -->
+        <div id="results" class="results hidden">
+            <h2>🏆 게임 결과</h2>
+            <div class="results-grid">
+                <div class="result-card">
+                    <span class="result-label">최종 점수</span>
+                    <span id="finalScore" class="result-value">0</span>
+                </div>
+                <div class="result-card">
+                    <span class="result-label">정확도</span>
+                    <span id="finalAccuracy" class="result-value">0%</span>
+                </div>
+                <div class="result-card">
+                    <span class="result-label">평균 반응 속도</span>
+                    <span id="finalReaction" class="result-value">0ms</span>
+                </div>
+                <div class="result-card">
+                    <span class="result-label">최고 반응 속도</span>
+                    <span id="bestReaction" class="result-value">0ms</span>
+                </div>
+                <div class="result-card">
+                    <span class="result-label">명중 / 총 시도</span>
+                    <span id="finalHits" class="result-value">0 / 0</span>
+                </div>
+                <div class="result-card">
+                    <span class="result-label">등급</span>
+                    <span id="rank" class="result-value rank">-</span>
+                </div>
+            </div>
+            <div class="result-buttons">
+                <button id="retryBtn" class="btn btn-retry">다시 하기</button>
+                <button id="menuBtn" class="btn btn-menu">메뉴로</button>
+            </div>
+        </div>
+
+        <!-- 카운트다운 -->
+        <div id="countdown" class="countdown hidden">
+            <span id="countdownNumber">3</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
